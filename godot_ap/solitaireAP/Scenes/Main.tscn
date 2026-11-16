@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b6decu50pwib3" path="res://godot_ap/solitaireAP/Scenes/GoalStack.tscn" id="5_obd4s"]
 [ext_resource type="PackedScene" uid="uid://bo7ruxwg4bdtt" path="res://godot_ap/solitaireAP/Scenes/MovingCard.tscn" id="6_6hi2m"]
 [ext_resource type="PackedScene" uid="uid://defia504goc4" path="res://godot_ap/ui/connect_box.tscn" id="7_w66eg"]
+[ext_resource type="PackedScene" uid="uid://bfg68a3fqarbf" path="res://godot_ap/solitaireAP/Scenes/Placeable.tscn" id="10_f82tm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0flio"]
 font_size = 13
@@ -159,6 +160,17 @@ grow_horizontal = 0
 
 [node name="DeathLinkTimeout" type="Timer" parent="." unique_id=672164226]
 wait_time = 60.0
+
+[node name="Placeable" parent="." unique_id=252821468 instance=ExtResource("10_f82tm")]
+offset_left = 48.0
+offset_top = 354.0
+offset_right = 48.0
+offset_bottom = 354.0
+
+[node name="childContainer" type="HBoxContainer" parent="Placeable" unique_id=410710510]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="toggled" from="DeathlinkButton" to="." method="_on_deathlink_button_toggled"]

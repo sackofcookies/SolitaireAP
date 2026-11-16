@@ -1,10 +1,20 @@
 extends Node
 
-class VariantItems:
-	var slots: Array = []
-	var cards: Dictionary = {}
-	var storage: bool = false
 		
+enum suits {
+	SUITLESS,
+	HEARTS,
+	DIAMONDS,
+	SPADES,
+	CLUBS
+}
+
+enum colors {
+	COLORLESS,
+	RED,
+	BLACK
+}
+
 
 var recievedItems: Dictionary = {}
 
@@ -23,27 +33,11 @@ func _on_deathlink(source: String, cause: String, json: Dictionary):
 	deathlink.emit(source, cause, json)
 
 
-# Variant: Progressive suitName
-#or
-# Variant: Slot number
-#or
-# Variant: Storage Slot
+
 func _on_obtained_item(item: NetworkItem):
-	var temp = item.get_name()
-	temp = temp.split(" ", false)
-	var variantName = temp[0].rStrip(":")
-
-	if !recievedItems.has(variantName):
-		recievedItems.set(variantName, VariantItems)
-
-	if temp[1] == "Progressive":
-		if !recievedItems.get(variantName).cards.has(temp[2]):
-			recievedItems.get(variantName).cards.set(temp[2], 0)
-		recievedItems.get(variantName).cards.set(temp[2], recievedItems.get(variantName).cards.get(temp[2]) + 1)
-	elif temp[1] == "Slot":
-		recievedItems.get(variantName).slots.append(temp[2].to_int())		
-	elif temp[1] == "Storage":
-		recievedItems.get(variantName).storage = true
+	if !recievedItems.has(item.id):
+		recievedItems.set(item.id, 0)
+	recievedItems.set(item.id, recievedItems.get(item.id) + 1)
 		
 
 

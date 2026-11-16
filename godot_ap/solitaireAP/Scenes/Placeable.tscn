@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bfg68a3fqarbf"]
+
+[ext_resource type="Script" uid="uid://bki6ljo3d4xp6" path="res://godot_ap/solitaireAP/Scripts/placeable.gd" id="1_0t2rk"]
+
+[node name="Placeable" type="Control" unique_id=252821468]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0t2rk")
