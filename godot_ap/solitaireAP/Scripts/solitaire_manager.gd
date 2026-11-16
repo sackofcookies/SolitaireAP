@@ -2,6 +2,7 @@ extends Node
 
 		
 enum suits {
+	SLOT,
 	SUITLESS,
 	HEARTS,
 	DIAMONDS,
@@ -10,6 +11,7 @@ enum suits {
 }
 
 enum colors {
+	SLOT,
 	COLORLESS,
 	RED,
 	BLACK

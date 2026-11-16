@@ -5,6 +5,8 @@ class_name Placeable
 @onready
 var childContainer: Container = $childContainer
 
+var suit: SolitaireManager.suits = SolitaireManager.suits.SUITLESS
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -48,7 +50,9 @@ func check_sequence() -> bool:
 		curr = curr.get_next()
 	return true
 		
-
+#this should be overridden
+func get_color() -> SolitaireManager.colors:
+	return SolitaireManager.colors.COLORLESS
 
 #region placing
 
@@ -73,5 +77,4 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 
 #endregion
 
-#region dragging
 
